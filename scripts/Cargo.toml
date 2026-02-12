@@ -1,0 +1,26 @@
+[package]
+name = "scripts"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "price-trigger-bot"
+path = "src/bin/price_trigger_bot.rs"
+
+[dependencies]
+polymarket-sdk = { path = "../polymarket-sdk" }
+tokio = { workspace = true, features = ["signal", "rt"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+dotenv = { workspace = true }
+rust_decimal = { workspace = true }
+polymarket-client-sdk = { version = "0.2", features = ["ws"] }
+alloy = { version = "1.1", features = ["signer-local", "signers"] }
+rust_decimal_macros = { workspace = true }
+chrono = "0.4"
+reqwest = { workspace = true }
